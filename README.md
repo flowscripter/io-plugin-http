@@ -1,9 +1,10 @@
 # io-plugin-http
 
-[![version](https://img.shields.io/github/v/release/flowscripter/io-plugin-http?sort=semver)](https://github.com/flowscripter/io-plugin-http/releases)
-[![build](https://img.shields.io/github/actions/workflow/status/flowscripter/io-plugin-http/release-bun-library.yml)](https://github.com/flowscripter/io-plugin-http/actions/workflows/release-bun-library.yml)
-[![docs](https://img.shields.io/badge/docs-API-blue)](https://flowscripter.github.io/io-plugin-http/index.html)
-[![license: MIT](https://img.shields.io/github/license/flowscripter/io-plugin-http)](https://github.com/flowscripter/io-plugin-http/blob/main/LICENSE)
+[![version](https://raw.githubusercontent.com/flowscripter/io-plugin-http/badges/version.svg)](https://github.com/flowscripter/io-plugin-http/releases)
+[![build](https://github.com/flowscripter/io-plugin-http/actions/workflows/release-bun-library.yml/badge.svg?branch=main)](https://github.com/flowscripter/io-plugin-http/actions/workflows/release-bun-library.yml)
+[![coverage](https://raw.githubusercontent.com/flowscripter/io-plugin-http/badges/coverage.svg)](https://github.com/flowscripter/io-plugin-http/actions/workflows/release-bun-library.yml?query=branch%3Amain)
+[![docs](https://raw.githubusercontent.com/flowscripter/io-plugin-http/badges/docs.svg)](https://flowscripter.github.io/io-plugin-http/index.html)
+[![license](https://raw.githubusercontent.com/flowscripter/io-plugin-http/badges/license.svg)](https://github.com/flowscripter/io-plugin-http/blob/main/LICENSE)
 
 > HTTP and HTTPS source/sink plugin for
 > [pluggable-io-framework](https://github.com/flowscripter/pluggable-io-framework),
