@@ -1,6 +1,6 @@
 {
   "name": "@flowscripter/io-plugin-http",
-  "version": "1.0.17",
+  "version": "1.0.18",
   "description": "HTTP and HTTPS source/sink plugin for pluggable-io-framework",
   "keywords": [
     "bun",
