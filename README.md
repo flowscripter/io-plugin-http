@@ -6,10 +6,7 @@
 [![docs](https://raw.githubusercontent.com/flowscripter/io-plugin-http/badges/docs.svg)](https://flowscripter.github.io/io-plugin-http/index.html)
 [![license](https://raw.githubusercontent.com/flowscripter/io-plugin-http/badges/license.svg)](https://github.com/flowscripter/io-plugin-http/blob/main/LICENSE)
 
-> HTTP and HTTPS source/sink plugin for
-> [pluggable-io-framework](https://github.com/flowscripter/pluggable-io-framework),
-> loaded via
-> [dynamic-plugin-framework](https://github.com/flowscripter/dynamic-plugin-framework)
+> HTTP and HTTPS source/sink plugin for [pluggable-io-framework](https://github.com/flowscripter/pluggable-io-framework)
 
 ## Key Features
 
