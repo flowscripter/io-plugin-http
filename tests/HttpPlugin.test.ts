@@ -6,12 +6,15 @@ import {
   DefaultPluginManager,
   LocalFolderPluginRepository,
   NpmPluginRepository,
+  registerSharedModules,
 } from "@flowscripter/dynamic-plugin-framework";
+import * as ioApi from "@flowscripter/pluggable-io-framework-api";
 import {
   type IOProviderFactory,
   type Item,
   PLUGGABLE_IO_FRAMEWORK_PROVIDER_FACTORY_EXTENSION_POINT,
   PayloadKind,
+  PermanentIOError,
 } from "@flowscripter/pluggable-io-framework-api";
 import packageJson from "../package.json";
 import httpPlugin from "../src/HttpPlugin.ts";
@@ -20,6 +23,13 @@ import { startTestServer, type TestServer } from "./fixtures/testServer.ts";
 
 const packageRoot = resolve(import.meta.dir, "..");
 const PACKAGE_JSON_NAMESPACE = "pluggable-io-framework";
+const IO_API = "@flowscripter/pluggable-io-framework-api";
+
+// The plugin declares the API package in sharedModules, so the host must supply it.
+const ioApiPackageJson = (await Bun.file(
+  join(packageRoot, "node_modules", IO_API, "package.json"),
+).json()) as { version: string };
+registerSharedModules({ [IO_API]: { version: ioApiPackageJson.version, exports: ioApi } });
 
 describe("httpPlugin", () => {
   test("registers the http and https provider factories on the provider factory extension point", async () => {
@@ -31,36 +41,22 @@ describe("httpPlugin", () => {
     expect(await descriptors[0]?.factory.create()).toBe(httpIOProviderFactory);
     expect(await descriptors[1]?.factory.create()).toBe(httpsIOProviderFactory);
   });
+
+  test("declares the API package as a shared module with the peerDependency range", () => {
+    expect(httpPlugin.sharedModules).toEqual({ [IO_API]: packageJson.peerDependencies[IO_API] });
+  });
 });
 
 describe("dynamic loading via dynamic-plugin-framework", () => {
-  const bundlePath = join(packageRoot, "dist", "bundle.js");
+  const bundlePath = join(packageRoot, "dist", "index.js");
   let server: TestServer;
   let pluginFolder: string;
   let repository: LocalFolderPluginRepository;
 
   beforeAll(async () => {
-    // Build the real bundle so this test proves loading actual compiled/minified
-    // output through dynamic-plugin-framework's import(), not just source via tsc.
-    const build = Bun.spawnSync(
-      [
-        "bun",
-        "build",
-        "index.ts",
-        "--outdir",
-        "./dist",
-        "--entry-naming",
-        "bundle.js",
-        "--target",
-        "bun",
-        "--minify",
-        "--external",
-        "@flowscripter/dynamic-plugin-framework",
-      ],
-      { cwd: packageRoot },
-    );
+    const build = Bun.spawnSync(["bun", "run", "build"], { cwd: packageRoot });
     if (build.exitCode !== 0) {
-      throw new Error(`Plugin bundle build failed: ${build.stderr.toString()}`);
+      throw new Error(`Plugin build failed: ${build.stderr.toString()}`);
     }
 
     server = startTestServer();
@@ -112,6 +108,11 @@ describe("dynamic loading via dynamic-plugin-framework", () => {
     const reader = (readable.stream as ReadableStream<Item<PayloadKind.Js>>).getReader();
     const { value } = await reader.read();
     expect(new TextDecoder().decode(value?.payload.data)).toBe("loaded dynamically");
+
+    // The built plugin imports the host's API module, so its errors share the host's classes.
+    await expect(provider.getProperties(`${server.url}/missing.txt`)).rejects.toBeInstanceOf(
+      PermanentIOError,
+    );
 
     await provider[Symbol.asyncDispose]();
   });

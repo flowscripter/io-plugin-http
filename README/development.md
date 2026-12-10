@@ -8,9 +8,8 @@ Test:
 
 `bun test`
 
-Bundle for usage as a
-[dynamic-plugin-framework](https://github.com/flowscripter/dynamic-plugin-framework)
-plugin:
+Build the npm package (`tsc -p tsconfig.build.json`, which writes the JS and
+`.d.ts` files to `dist/`):
 
 `bun run build`
 
@@ -27,4 +26,5 @@ Generate HTML API documentation:
 `bunx typedoc index.ts`
 
 The tests run against a local `Bun.serve` server, so they make no external
-network calls.
+network calls. The plugin loading tests build `dist/` first and register the
+API package with `registerSharedModules`, as a host does.

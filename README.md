@@ -43,6 +43,17 @@ const { source, dest, options } = await registry.createProvidersForTransfer(
 await copy(source.provider, source.target, dest.provider, dest.target, options);
 ```
 
+## Packaging
+
+The package ships `tsc` output (`dist/index.js` and `.d.ts` files), and Bun
+loads `index.ts` through the `bun` export condition. There is no single-file
+bundle. `@flowscripter/pluggable-io-framework-api` is a `peerDependency`, and the
+plugin declares it in `sharedModules` with the same range (read at build time
+from `package.json`), so the host must
+supply it with `registerSharedModules` (see dynamic-plugin-framework's
+[Shared Modules](https://github.com/flowscripter/dynamic-plugin-framework/blob/main/README/implementation-details.md#shared-modules)).
+Errors thrown by the plugin are then instances of the host's error classes.
+
 ## Further Details
 
 - [Configuration](./README/configuration.md)
