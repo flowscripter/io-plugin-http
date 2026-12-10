@@ -10,7 +10,13 @@ const extensionDescriptors: ExtensionDescriptor[] = [
   factory: { create: () => Promise.resolve(factory) },
 }));
 
-/** Registers one provider factory for `http` and one for `https`. */
-const httpPlugin: Plugin = { extensionDescriptors };
+/**
+ * Registers one provider factory for `http` and one for `https`. The API package is
+ * supplied by the host, so the plugin declares the version range it supports.
+ */
+const httpPlugin: Plugin = {
+  extensionDescriptors,
+  sharedModules: { "@flowscripter/pluggable-io-framework-api": "^3.1.17" },
+};
 
 export default httpPlugin;
