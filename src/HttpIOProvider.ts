@@ -2,6 +2,7 @@ import {
   type EntryProperties,
   type IOProvider,
   PayloadKind,
+  PermanentIOError,
   type RangeReadable,
   type StreamHandle,
 } from "@flowscripter/pluggable-io-framework-api";
@@ -58,6 +59,38 @@ export class HttpIOProvider implements IOProvider<PayloadKind.Js> {
       this.#config.method ?? "PUT",
       requestHeaders(this.#config),
     );
+  }
+
+  /**
+   * The entry's URL, which a native tool can open itself, for reads and
+   * writes alike. Resolves to `undefined` when the location carries
+   * credentials or extra headers, because a bare URL can't pass them on;
+   * callers then fall back to the gateway, which sends them. A key that
+   * isn't an absolute `http:` or `https:` URL is rejected.
+   */
+  public async getNativeLocator(
+    url: string,
+    _opts?: { write?: boolean; expiresInSec?: number },
+  ): Promise<string | undefined> {
+    let parsed: URL;
+    try {
+      parsed = new URL(url);
+    } catch {
+      throw new PermanentIOError(`not an absolute URL: ${url}`);
+    }
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      throw new PermanentIOError(`not an http or https URL: ${url}`);
+    }
+    const config = this.#config;
+    if (
+      config.bearerToken !== undefined ||
+      config.username !== undefined ||
+      config.password !== undefined ||
+      (config.headers?.length ?? 0) > 0
+    ) {
+      return undefined;
+    }
+    return url;
   }
 
   async #request(method: "HEAD" | "DELETE", url: string): Promise<Response> {

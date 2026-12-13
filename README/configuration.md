@@ -30,3 +30,22 @@ HTTP has no generic protocol for these, so the provider omits them:
 - A `416` response is an empty range.
 - A server that ignores `Range` and answers `200` has its response trimmed
   to the requested bytes.
+
+## Native Locators
+
+`getNativeLocator(url, { write? })` returns `url` itself, so a native tool
+(ffprobe, mediainfo, exiftool, ...) can open the entry with no bytes passing
+through the host process. `expiresInSec` is ignored.
+
+- The same URL is returned for reads and for writes (`write: true`). The tool
+  writes with its own method (for example ffmpeg's `-method PUT`), not the
+  location's `method`.
+- It returns `undefined` when the location sets `bearerToken`, `username`,
+  `password` or any `headers`, since a bare URL can't carry them. Callers
+  then serve the entry through
+  [io-gateway-http](https://github.com/flowscripter/io-gateway-http), which
+  sends them.
+- A key that isn't an absolute `http:` or `https:` URL (a relative path, or
+  another scheme such as `file:`) is rejected with a `PermanentIOError`.
+
+See [ADR 0002](../design/adr/0002-native-locator-only-without-credentials.md).
