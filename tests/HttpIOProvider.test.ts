@@ -150,6 +150,42 @@ describe("HttpIOProvider", () => {
     await provider[Symbol.asyncDispose]();
   });
 
+  test("getNativeLocator returns the URL for reads and writes", async () => {
+    const provider = new HttpIOProvider({});
+    const url = `${server.url}/a.txt`;
+    expect(await provider.getNativeLocator(url)).toBe(url);
+    expect(await provider.getNativeLocator(url, { write: false })).toBe(url);
+    expect(await provider.getNativeLocator(url, { write: true })).toBe(url);
+    expect(await provider.getNativeLocator(url, { write: true, expiresInSec: 60 })).toBe(url);
+    expect(
+      await new HttpIOProvider({ method: "POST" }).getNativeLocator(url, { write: true }),
+    ).toBe(url);
+    expect(server.requests).toHaveLength(0);
+  });
+
+  test("getNativeLocator has no locator when the location carries credentials or headers", async () => {
+    const url = `${server.url}/a.txt`;
+    for (const config of [
+      { bearerToken: "t" },
+      { username: "u", password: "p" },
+      { username: "u" },
+      { headers: [{ name: "X-Api-Key", value: "k" }] },
+    ]) {
+      const provider = new HttpIOProvider(config);
+      expect(await provider.getNativeLocator(url)).toBeUndefined();
+      expect(await provider.getNativeLocator(url, { write: true })).toBeUndefined();
+    }
+    expect(await new HttpIOProvider({ headers: [] }).getNativeLocator(url)).toBe(url);
+  });
+
+  test("getNativeLocator rejects keys that are not http or https URLs", async () => {
+    const provider = new HttpIOProvider({});
+    for (const key of ["a.txt", "../a.txt", "/etc/passwd", "file:///etc/passwd", "ftp://host/a"]) {
+      await expect(provider.getNativeLocator(key)).rejects.toBeInstanceOf(PermanentIOError);
+    }
+    expect(await provider.getNativeLocator("HTTPS://example.com/a")).toBe("HTTPS://example.com/a");
+  });
+
   test("omits the members HTTP cannot support", () => {
     const provider = new HttpIOProvider({});
     expect("list" in provider).toBe(false);

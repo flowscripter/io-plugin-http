@@ -24,6 +24,11 @@
 - Writes stream the request body of one `PUT` or `POST`.
 - `getProperties` uses `HEAD` (size, last modified, content type, etag) and
   `delete` uses `DELETE`.
+- `getNativeLocator` returns the entry's URL, for reads and writes, so a
+  native tool such as ffprobe can open it itself. It returns `undefined`
+  when the location has credentials or extra headers, and rejects keys that
+  aren't `http:` or `https:` URLs (see
+  [Native Locators](./README/configuration.md#native-locators)).
 - Failures are classified for the framework's retries: network errors,
   timeouts, throttling and server errors are transient; other client
   errors are permanent.
