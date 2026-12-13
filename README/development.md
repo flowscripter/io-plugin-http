@@ -27,4 +27,4 @@ Generate HTML API documentation:
 
 The tests run against a local `Bun.serve` server, so they make no external
 network calls. The plugin loading tests build `dist/` first and register the
-API package with `registerSharedModules`, as a host does.
+API package with [`registerSharedModules`](https://flowscripter.github.io/dynamic-plugin-framework/functions/registerSharedModules.html), as a host does.

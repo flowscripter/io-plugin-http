@@ -46,6 +46,6 @@ through the host process. `expiresInSec` is ignored.
   [io-gateway-http](https://github.com/flowscripter/io-gateway-http), which
   sends them.
 - A key that isn't an absolute `http:` or `https:` URL (a relative path, or
-  another scheme such as `file:`) is rejected with a `PermanentIOError`.
+  another scheme such as `file:`) is rejected with a [`PermanentIOError`](https://flowscripter.github.io/pluggable-io-framework-api/classes/PermanentIOError.html).
 
 See [ADR 0002](../design/adr/0002-native-locator-only-without-credentials.md).

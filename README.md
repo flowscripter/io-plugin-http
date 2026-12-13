@@ -18,7 +18,7 @@
   a `bearerToken`, and extra `headers`. Credentials are marked secret in the
   location schema.
 - Every location is a single entry; HTTP has no containers or patterns.
-- Reads are `GET` requests. Readable handles are `RangeReadable`, using a
+- Reads are `GET` requests. Readable handles are [`RangeReadable`](https://flowscripter.github.io/pluggable-io-framework-api/interfaces/RangeReadable.html), using a
   `Range` header on a fresh request, so the framework can read in parts and
   `seekable` works.
 - Writes stream the request body of one `PUT` or `POST`.
@@ -55,7 +55,7 @@ loads `index.ts` through the `bun` export condition. There is no single-file
 bundle. `@flowscripter/pluggable-io-framework-api` is a `peerDependency`, and the
 plugin declares it in `sharedModules` with the same range (read at build time
 from `package.json`), so the host must
-supply it with `registerSharedModules` (see dynamic-plugin-framework's
+supply it with [`registerSharedModules`](https://flowscripter.github.io/dynamic-plugin-framework/functions/registerSharedModules.html) (see dynamic-plugin-framework's
 [Shared Modules](https://github.com/flowscripter/dynamic-plugin-framework/blob/main/README/implementation-details.md#shared-modules)).
 Errors thrown by the plugin are then instances of the host's error classes.
 
