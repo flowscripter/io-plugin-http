@@ -11,11 +11,15 @@ describe("npm package", () => {
     if (build.exitCode !== 0) {
       throw new Error(`Plugin build failed: ${build.stderr.toString()}`);
     }
-    const pack = Bun.spawnSync(["bun", "pm", "pack", "--dry-run"], { cwd: packageRoot });
+    const pack = Bun.spawnSync(["bun", "pm", "pack", "--dry-run"], {
+      cwd: packageRoot,
+    });
     if (pack.exitCode !== 0) {
       throw new Error(`Pack failed: ${pack.stderr.toString()}`);
     }
-    packedFiles = [...pack.stdout.toString().matchAll(/^packed \S+ (\S+)$/gm)].map((m) => m[1]!);
+    packedFiles = [
+      ...pack.stdout.toString().matchAll(/^packed \S+ (\S+)$/gm),
+    ].map((m) => m[1]!);
   });
 
   test("ships the compiled entry point and declarations, and no bundle", () => {
@@ -28,13 +32,19 @@ describe("npm package", () => {
   });
 
   test("keeps the API package as a bare import in the built JS", async () => {
-    const built = await Bun.file(resolve(packageRoot, "dist/src/HttpPlugin.js")).text();
+    const built = await Bun.file(
+      resolve(packageRoot, "dist/src/HttpPlugin.js"),
+    ).text();
     expect(built).toContain('from "@flowscripter/pluggable-io-framework-api"');
   });
 
   test("the built plugin declares the API range from the peer dependency", async () => {
     const api = "@flowscripter/pluggable-io-framework-api";
-    const builtPlugin = (await import(resolve(packageRoot, "dist/src/HttpPlugin.js"))).default;
-    expect(builtPlugin.sharedModules).toEqual({ [api]: packageJson.peerDependencies[api] });
+    const builtPlugin = (
+      await import(resolve(packageRoot, "dist/src/HttpPlugin.js"))
+    ).default;
+    expect(builtPlugin.sharedModules).toEqual({
+      [api]: packageJson.peerDependencies[api],
+    });
   });
 });

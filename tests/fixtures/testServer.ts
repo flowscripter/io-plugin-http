@@ -28,8 +28,15 @@ export function startTestServer(): TestServer {
     async fetch(request) {
       const path = new URL(request.url).pathname;
       const body =
-        request.method === "PUT" || request.method === "POST" ? await request.text() : undefined;
-      requests.push({ method: request.method, path, headers: request.headers, body });
+        request.method === "PUT" || request.method === "POST"
+          ? await request.text()
+          : undefined;
+      requests.push({
+        method: request.method,
+        path,
+        headers: request.headers,
+        body,
+      });
       if (nextStatus !== undefined) {
         const status = nextStatus;
         nextStatus = undefined;
@@ -59,8 +66,12 @@ export function startTestServer(): TestServer {
         if (start >= content.length) {
           return new Response(null, { status: 416 });
         }
-        const end = to === "" ? content.length : Math.min(Number(to) + 1, content.length);
-        return new Response(content.slice(start, end), { status: 206, headers });
+        const end =
+          to === "" ? content.length : Math.min(Number(to) + 1, content.length);
+        return new Response(content.slice(start, end), {
+          status: 206,
+          headers,
+        });
       }
       return new Response(request.method === "HEAD" ? null : content, {
         headers: { ...headers, "content-length": String(content.length) },

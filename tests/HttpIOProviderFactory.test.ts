@@ -8,7 +8,9 @@ import {
 } from "../src/HttpIOProviderFactory.ts";
 
 const context = {
-  resolver: { createProviderForLocation: () => Promise.reject(new Error("not used")) },
+  resolver: {
+    createProviderForLocation: () => Promise.reject(new Error("not used")),
+  },
 };
 
 describe("http and https provider factories", () => {
@@ -20,7 +22,9 @@ describe("http and https provider factories", () => {
 
   test("turn a location string into config and an entry target", () => {
     const location = httpsIOProviderFactory.locationSchema.parse({
-      ...(httpsIOProviderFactory.parseLocationString("https://host/a.txt") as object),
+      ...(httpsIOProviderFactory.parseLocationString(
+        "https://host/a.txt",
+      ) as object),
       method: "POST",
     });
     expect(httpsIOProviderFactory.toProviderInputs(location)).toEqual({
@@ -30,9 +34,10 @@ describe("http and https provider factories", () => {
   });
 
   test("reject a url for the other protocol", () => {
-    expect(httpIOProviderFactory.locationSchema.safeParse({ url: "https://host/a" }).success).toBe(
-      false,
-    );
+    expect(
+      httpIOProviderFactory.locationSchema.safeParse({ url: "https://host/a" })
+        .success,
+    ).toBe(false);
   });
 
   test("create an HttpIOProvider", async () => {

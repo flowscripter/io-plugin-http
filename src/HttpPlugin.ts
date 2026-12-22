@@ -1,6 +1,12 @@
 import { PLUGGABLE_IO_FRAMEWORK_PROVIDER_FACTORY_EXTENSION_POINT } from "@flowscripter/pluggable-io-framework-api";
-import type { ExtensionDescriptor, Plugin } from "@flowscripter/dynamic-plugin-framework/plugin";
-import { httpIOProviderFactory, httpsIOProviderFactory } from "./HttpIOProviderFactory.ts";
+import type {
+  ExtensionDescriptor,
+  Plugin,
+} from "@flowscripter/dynamic-plugin-framework/plugin";
+import {
+  httpIOProviderFactory,
+  httpsIOProviderFactory,
+} from "./HttpIOProviderFactory.ts";
 import packageJson from "../package.json" with { type: "json" };
 
 const API_PACKAGE = "@flowscripter/pluggable-io-framework-api";

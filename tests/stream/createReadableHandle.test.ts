@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { isRangeReadable, PermanentIOError } from "@flowscripter/pluggable-io-framework-api";
+import {
+  isRangeReadable,
+  PermanentIOError,
+} from "@flowscripter/pluggable-io-framework-api";
 import { createReadableHandle } from "../../src/stream/createReadableHandle.ts";
 
 describe("createReadableHandle", () => {

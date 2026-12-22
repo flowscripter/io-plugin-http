@@ -3,6 +3,8 @@ import { httpPropertySchema } from "../../src/schema/httpPropertySchema.ts";
 
 describe("httpPropertySchema", () => {
   test("accepts an etag", () => {
-    expect(httpPropertySchema.parse({ etag: '"v1"' })).toEqual({ etag: '"v1"' });
+    expect(httpPropertySchema.parse({ etag: '"v1"' })).toEqual({
+      etag: '"v1"',
+    });
   });
 });

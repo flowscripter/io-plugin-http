@@ -9,15 +9,17 @@ describe("requestHeaders", () => {
   });
 
   test("uses basic auth for a username, with an empty password by default", () => {
-    expect(requestHeaders({ username: "u", password: "p" }).get("authorization")).toBe(
-      `Basic ${btoa("u:p")}`,
+    expect(
+      requestHeaders({ username: "u", password: "p" }).get("authorization"),
+    ).toBe(`Basic ${btoa("u:p")}`);
+    expect(requestHeaders({ username: "u" }).get("authorization")).toBe(
+      `Basic ${btoa("u:")}`,
     );
-    expect(requestHeaders({ username: "u" }).get("authorization")).toBe(`Basic ${btoa("u:")}`);
   });
 
   test("prefers a bearer token", () => {
-    expect(requestHeaders({ username: "u", bearerToken: "t" }).get("authorization")).toBe(
-      "Bearer t",
-    );
+    expect(
+      requestHeaders({ username: "u", bearerToken: "t" }).get("authorization"),
+    ).toBe("Bearer t");
   });
 });

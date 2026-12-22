@@ -52,7 +52,9 @@ export class HttpIOProvider implements IOProvider<PayloadKind.Js> {
     return createReadableHandle(this.#fetch, url, requestHeaders(this.#config));
   }
 
-  public async getWritableStream(url: string): Promise<StreamHandle<PayloadKind.Js>> {
+  public async getWritableStream(
+    url: string,
+  ): Promise<StreamHandle<PayloadKind.Js>> {
     return createWritableHandle(
       this.#fetch,
       url,
@@ -96,7 +98,10 @@ export class HttpIOProvider implements IOProvider<PayloadKind.Js> {
   async #request(method: "HEAD" | "DELETE", url: string): Promise<Response> {
     let response: Response;
     try {
-      response = await this.#fetch(url, { method, headers: requestHeaders(this.#config) });
+      response = await this.#fetch(url, {
+        method,
+        headers: requestHeaders(this.#config),
+      });
     } catch (error) {
       throw networkError(error, `${method} ${url}`);
     }

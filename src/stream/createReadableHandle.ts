@@ -18,7 +18,11 @@ function emptyStream(): ReadableStream<Item<PayloadKind.Js>> {
   });
 }
 
-async function get(fetchFn: Fetch, url: string, headers: Headers): Promise<Response> {
+async function get(
+  fetchFn: Fetch,
+  url: string,
+  headers: Headers,
+): Promise<Response> {
   try {
     return await fetchFn(url, { method: "GET", headers });
   } catch (error) {
@@ -59,7 +63,10 @@ export async function createReadableHandle(
       if (!ranged.ok || ranged.body === null) {
         throw responseError(ranged, `GET ${url}`);
       }
-      const body = ranged.status === 206 ? ranged.body : sliceBytes(ranged.body, start, end);
+      const body =
+        ranged.status === 206
+          ? ranged.body
+          : sliceBytes(ranged.body, start, end);
       return fromWebReadableStream(body);
     },
   };

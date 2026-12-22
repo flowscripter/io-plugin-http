@@ -1,7 +1,10 @@
 import { z } from "zod";
 
 /** A request header sent with every request. */
-export const httpHeaderSchema = z.object({ name: z.string(), value: z.string() });
+export const httpHeaderSchema = z.object({
+  name: z.string(),
+  value: z.string(),
+});
 
 /**
  * Provider config: everything a location carries apart from its `url`.

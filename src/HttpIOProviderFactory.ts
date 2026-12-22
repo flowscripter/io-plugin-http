@@ -1,9 +1,18 @@
-import { type IOProviderFactory, PayloadKind } from "@flowscripter/pluggable-io-framework-api";
+import {
+  type IOProviderFactory,
+  PayloadKind,
+} from "@flowscripter/pluggable-io-framework-api";
 import { HttpIOProvider } from "./HttpIOProvider.ts";
 import { parseHttpLocationString } from "./location/parseHttpLocationString.ts";
 import { toHttpProviderInputs } from "./location/toHttpProviderInputs.ts";
-import { type HttpConfig, httpConfigSchema } from "./schema/httpConfigSchema.ts";
-import { createHttpLocationSchema, type HttpLocation } from "./schema/httpLocationSchema.ts";
+import {
+  type HttpConfig,
+  httpConfigSchema,
+} from "./schema/httpConfigSchema.ts";
+import {
+  createHttpLocationSchema,
+  type HttpLocation,
+} from "./schema/httpLocationSchema.ts";
 import { httpPropertySchema } from "./schema/httpPropertySchema.ts";
 import { httpSettablePropertySchema } from "./schema/httpSettablePropertySchema.ts";
 

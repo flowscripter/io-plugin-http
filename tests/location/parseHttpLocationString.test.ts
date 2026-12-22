@@ -3,6 +3,8 @@ import { parseHttpLocationString } from "../../src/location/parseHttpLocationStr
 
 describe("parseHttpLocationString", () => {
   test("keeps the full URL", () => {
-    expect(parseHttpLocationString("https://host/a?b=1")).toEqual({ url: "https://host/a?b=1" });
+    expect(parseHttpLocationString("https://host/a?b=1")).toEqual({
+      url: "https://host/a?b=1",
+    });
   });
 });
