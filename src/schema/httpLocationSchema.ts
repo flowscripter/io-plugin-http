@@ -7,9 +7,11 @@ import { httpConfigSchema } from "./httpConfigSchema.ts";
  */
 export function createHttpLocationSchema(protocol: "http" | "https") {
   return httpConfigSchema.extend({
-    url: z.string().refine((url) => url.toLowerCase().startsWith(`${protocol}://`), {
-      message: `url must start with ${protocol}://`,
-    }),
+    url: z
+      .string()
+      .refine((url) => url.toLowerCase().startsWith(`${protocol}://`), {
+        message: `url must start with ${protocol}://`,
+      }),
   });
 }
 

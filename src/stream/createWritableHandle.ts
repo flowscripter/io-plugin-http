@@ -46,7 +46,10 @@ export function createWritableHandle(
     kind: PayloadKind.Js,
     stream: new WritableStream<Item<PayloadKind.Js>>({
       async write(item) {
-        await Promise.race([writer.write(item.payload.data), request.then(() => {})]);
+        await Promise.race([
+          writer.write(item.payload.data),
+          request.then(() => {}),
+        ]);
       },
       async close() {
         await writer.close();

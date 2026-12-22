@@ -1,5 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { type Item, PayloadKind, TransientIOError } from "@flowscripter/pluggable-io-framework-api";
+import {
+  type Item,
+  PayloadKind,
+  TransientIOError,
+} from "@flowscripter/pluggable-io-framework-api";
 import { createWritableHandle } from "../../src/stream/createWritableHandle.ts";
 
 describe("createWritableHandle", () => {
@@ -16,8 +20,12 @@ describe("createWritableHandle", () => {
       "POST",
       new Headers(),
     );
-    const writer = (handle.stream as WritableStream<Item<PayloadKind.Js>>).getWriter();
-    await writer.write({ payload: { kind: PayloadKind.Js, data: new TextEncoder().encode("ab") } });
+    const writer = (
+      handle.stream as WritableStream<Item<PayloadKind.Js>>
+    ).getWriter();
+    await writer.write({
+      payload: { kind: PayloadKind.Js, data: new TextEncoder().encode("ab") },
+    });
     await writer.close();
     expect(method).toBe("POST");
     expect(received).toBe("ab");
@@ -32,7 +40,9 @@ describe("createWritableHandle", () => {
       "PUT",
       new Headers(),
     );
-    const writer = (handle.stream as WritableStream<Item<PayloadKind.Js>>).getWriter();
+    const writer = (
+      handle.stream as WritableStream<Item<PayloadKind.Js>>
+    ).getWriter();
     await expect(writer.close()).rejects.toBeInstanceOf(TransientIOError);
   });
 });

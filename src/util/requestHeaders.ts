@@ -10,7 +10,10 @@ export function requestHeaders(config: HttpConfig): Headers {
     headers.set("Authorization", `Bearer ${config.bearerToken}`);
   } else if (config.username !== undefined) {
     const credentials = `${config.username}:${config.password ?? ""}`;
-    headers.set("Authorization", `Basic ${Buffer.from(credentials).toString("base64")}`);
+    headers.set(
+      "Authorization",
+      `Basic ${Buffer.from(credentials).toString("base64")}`,
+    );
   }
   return headers;
 }

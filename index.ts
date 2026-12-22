@@ -12,6 +12,9 @@ export {
   httpHeaderSchema,
   type HttpConfig,
 } from "./src/schema/httpConfigSchema.ts";
-export { createHttpLocationSchema, type HttpLocation } from "./src/schema/httpLocationSchema.ts";
+export {
+  createHttpLocationSchema,
+  type HttpLocation,
+} from "./src/schema/httpLocationSchema.ts";
 export { httpPropertySchema } from "./src/schema/httpPropertySchema.ts";
 export { httpSettablePropertySchema } from "./src/schema/httpSettablePropertySchema.ts";
